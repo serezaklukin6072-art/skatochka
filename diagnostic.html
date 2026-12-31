@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <script src="/api/config.js"></script>
+  <script src="/locale.js"></script>
+  <script src="/data/bank.js"></script>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#173154">
+  <meta name="description" content="Быстрая диагностика знаний по алгебре и геометрии ОГЭ за 10–15 минут.">
+  <title>Быстрая диагностика ОГЭ по математике</title>
+  <link rel="stylesheet" href="styles.css?v=20260902-diagnostic-fix-1">
+  <link rel="stylesheet" href="student-experience.css?v=20260911-1">
+</head>
+<body class="diagnostic-page">
+  <div class="page-noise" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark">●</span><span>точка</span></a>
+    <a class="header-action" href="index.html">Мой кабинет</a>
+  </header>
+
+  <main class="diagnostic-shell section-shell">
+    <section class="diagnostic-intro" id="diagnosticIntro">
+      <div>
+        <a class="back-link" href="index.html">← На главную</a>
+        <span class="kicker">12 МИНУТ · 5 ЗАДАНИЙ</span>
+        <h1>Быстрая диагностика</h1>
+        <p>Короткий срез без огромного варианта: три задания по алгебре и два по геометрии. В конце ты увидишь отдельный результат по каждому направлению.</p>
+        <button class="button button-primary diagnostic-start" id="startDiagnostic" type="button">Начать диагностику <span>→</span></button>
+      </div>
+      <aside class="diagnostic-map">
+        <span>ЧТО ПРОВЕРИМ</span>
+        <ol>
+          <li><b>№6</b><small>вычисления</small></li>
+          <li><b>№9</b><small>линейное уравнение</small></li>
+          <li><b>№12</b><small>подстановка в формулу</small></li>
+          <li><b>№15</b><small>треугольник</small></li>
+          <li><b>№16</b><small>углы в окружности</small></li>
+        </ol>
+        <p>Это не оценка за весь экзамен, а быстрая проверка базы: где уже спокойно, а что стоит повторить первым.</p>
+      </aside>
+    </section>
+
+    <section class="diagnostic-test" id="diagnosticTest" hidden>
+      <div class="diagnostic-test-head">
+        <div><span>БЫСТРАЯ ДИАГНОСТИКА</span><b>Задание <i id="diagnosticNumber">1</i> из 5</b></div>
+        <div class="diagnostic-clock"><span>ОСТАЛОСЬ</span><b id="diagnosticTimer">12:00</b></div>
+      </div>
+      <div class="diagnostic-progress"><i id="diagnosticProgress"></i></div>
+      <div class="diagnostic-card">
+        <div class="diagnostic-task-meta"><span id="diagnosticArea"></span><b id="diagnosticTopic"></b></div>
+        <p class="diagnostic-task-text" id="diagnosticTaskText" hidden></p>
+        <figure id="diagnosticImage"><img alt="Задание ОГЭ"></figure>
+        <label class="answer-field diagnostic-answer"><span id="diagnosticAnswerLabel">Ответ</span><input id="diagnosticAnswer" type="text" autocomplete="off" placeholder="Введи ответ"></label>
+        <p class="diagnostic-message" id="diagnosticMessage" aria-live="polite"></p>
+        <div class="diagnostic-actions">
+          <button class="text-button" id="diagnosticPrev" type="button">← Назад</button>
+          <button class="text-button" id="diagnosticSkip" type="button">Пропустить</button>
+          <button class="button button-primary" id="diagnosticNext" type="button">Следующее <span>→</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="diagnostic-result" id="diagnosticResult" hidden></section>
+  </main>
+
+  <footer><a class="brand brand-footer" href="index.html"><span class="brand-mark">●</span><span>точка</span></a><p>Диагностика использует реальные задания из импортированного банка ОГЭ.</p><div class="footer-links"><a href="index.html#courses">Курсы</a><a href="tasks.html">Все задания</a></div><small>© 2026 Точка</small></footer>
+  <script src="answer-check.js?v=20261009-answers-attempts-1"></script><script src="auth.js?v=20261009-answers-attempts-1"></script>
+
+
+  <script src="diagnostic.js?v=20260911-1"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+services:
+  app:
+    build: .
+    init: true
+    ports:
+      - "127.0.0.1:${SKATOCHKA_PORT:-4174}:4174"
+    environment:
+      SKATOCHKA_DEMO: "${SKATOCHKA_DEMO:-1}"
+      SKATOCHKA_NAME: "${SKATOCHKA_NAME:-Skatochka}"
+      SKATOCHKA_TIME_ZONE: "${SKATOCHKA_TIME_ZONE:-}"
+      TOCHKA_SECURE_COOKIE: "${TOCHKA_SECURE_COOKIE:-0}"
+    volumes:
+      - state:/app/runtime
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4174/api/health').then(r => { if (!r.ok) process.exit(1) }).catch(() => process.exit(1))"]
+      interval: 10s
+      start_period: 10s
+      timeout: 5s
+      retries: 5
+volumes:
+  state:

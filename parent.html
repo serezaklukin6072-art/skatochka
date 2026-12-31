@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <script src="/api/config.js"></script>
+  <script src="/locale.js"></script>
+  <script src="/data/bank.js"></script>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#173154">
+  <meta name="description" content="Родительский кабинет: прогресс, попытки и диагностика ученика без доступа к правильным ответам.">
+  <title>Родительский кабинет — Точка</title>
+  <link rel="stylesheet" href="styles.css?v=20260714site">
+</head>
+<body class="parent-page">
+  <header class="site-header"><a class="brand" href="index.html"><span class="brand-mark">●</span><span>точка</span></a><nav class="main-nav"><a href="#children">Дети</a><a href="index.html#courses">Курсы</a><a href="login.html">Вход</a></nav><a class="header-action" href="login.html">Сменить аккаунт <span>→</span></a></header>
+  <main class="parent-shell section-shell" id="parentApp">
+    <section class="admin-heading parent-heading"><div><span class="kicker">РОДИТЕЛЬСКИЙ КАБИНЕТ</span><h1>Прогресс<br>ребёнка.</h1></div><div class="teacher-access-card"><span>ЧТО ВИДНО</span><b>Результаты без ответов</b><p>Здесь есть прогресс, попытки, ошибки и диагностика. Правильные ответы остаются только у преподавателя.</p></div></section>
+    <section class="parents-section" id="children"><div class="section-heading"><div><span class="kicker">ОБУЧЕНИЕ</span><h2>Дети</h2></div><p id="parentSummary"></p></div><div class="parent-child-list" id="parentChildList"></div></section>
+  </main>
+  <script src="answer-check.js?v=20261009-answers-attempts-1"></script><script src="auth.js?v=20261009-answers-attempts-1"></script>
+
+
+
+  <script src="parent.js?v=20260908-2"></script>
+</body>
+</html>

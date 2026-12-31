@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <script src="/api/config.js"></script>
+  <script src="/locale.js"></script>
+  <script src="/data/bank.js"></script>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#173154">
+  <meta name="description" content="Локальный редактор задач сайта Точка">
+  <title>Редактор задач — Точка</title>
+  <link rel="stylesheet" href="styles.css?v=20260714site">
+</head>
+<body class="editor-page">
+  <div class="page-noise" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Точка — каталог курсов"><span class="brand-mark">●</span><span>точка</span></a>
+    <nav class="main-nav"><a href="index.html">Каталог</a><a href="tasks.html">Все задания</a><a href="admin.html">Кабинет</a></nav>
+    <a class="header-action" href="admin.html">Кабинет <span>→</span></a>
+  </header>
+  <main class="editor-shell section-shell">
+    <section class="editor-heading"><span class="kicker">ЛОКАЛЬНЫЙ РЕДАКТОР</span><h1>Добавь свою<br><em>задачу.</em></h1><p>Изменения сохраняются в этом браузере. Исходный банк из 3972 заданий остаётся нетронутым.</p></section>
+    <section class="import-panel">
+      <div><span>БЫСТРЫЙ ИМПОРТ</span><h2>Есть готовый JSON?</h2><p>Поддерживается массив объектов в формате пакета.</p></div>
+      <label class="file-button">Выбрать JSON<input id="jsonImport" type="file" accept="application/json,.json"></label>
+      <button id="exportButton" type="button">Экспортировать мои задачи</button>
+    </section>
+    <section class="editor-layout">
+      <form class="task-form" id="taskForm">
+        <div class="form-top"><span id="formMode">НОВАЯ ЗАДАЧА</span><button id="resetForm" type="button">Очистить</button></div>
+        <div class="form-grid">
+          <label><span>Курс</span><select id="courseField" required></select></label>
+          <label><span>Номер ОГЭ</span><input id="ogeField" type="text" placeholder="Например, 6"></label>
+          <label><span>Модуль</span><input id="moduleField" type="text" required placeholder="Алгебра"></label>
+          <label><span>Урок</span><input id="lessonField" type="text" required placeholder="Линейные уравнения"></label>
+          <label><span>Тема</span><input id="topicField" type="text" required placeholder="Уравнения"></label>
+          <label><span>Уровень</span><select id="difficultyField"><option value="base">Базовый</option><option value="advanced">Повышенный</option></select></label>
+        </div>
+        <label class="wide-field"><span>Условие</span><textarea id="textField" required rows="4" placeholder="Напиши условие задачи"></textarea></label>
+        <div class="form-grid answer-grid"><label><span>Ответ</span><input id="answerField" type="text" required placeholder="42"></label><label><span>Изображение</span><input id="imageField" type="file" accept="image/*"></label></div>
+        <label class="wide-field"><span>Решение</span><textarea id="solutionField" required rows="4" placeholder="Покажи ход решения"></textarea></label>
+        <button class="button button-primary save-task" type="submit">Сохранить задачу <span>✓</span></button>
+        <p class="editor-message" id="editorMessage" aria-live="polite"></p>
+      </form>
+      <aside class="custom-list-panel" id="customList"><div class="custom-list-head"><span>МОИ ЗАДАЧИ</span><b id="customCount">0</b></div><div class="custom-list" id="customTasks"></div></aside>
+    </section>
+  </main>
+  <footer><a class="brand brand-footer" href="index.html"><span class="brand-mark">●</span><span>точка</span></a><p>Редактор работает локально и не отправляет материалы в интернет.</p><div class="footer-links"><a href="index.html">Все курсы</a></div><small>© 2026 Точка.</small></footer>
+  <script src="answer-check.js?v=20261009-answers-attempts-1"></script><script src="auth.js?v=20261009-answers-attempts-1"></script>
+
+  <script src="editor.js?v=20260908-2"></script>
+</body>
+</html>

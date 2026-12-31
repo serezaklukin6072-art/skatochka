@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <script src="/api/config.js"></script>
+  <script src="/locale.js"></script>
+  <script src="/data/bank.js"></script>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Демонстрационный банк оригинальных задач Skatochka.">
+  <title>Банк заданий — Skatochka</title>
+  <link rel="stylesheet" href="styles.css?v=20260714site">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark">●</span><span data-platform-name>Skatochka</span></a>
+    <nav class="main-nav"><a href="index.html?tab=tasks">Курсы</a><a href="tasks.html">Все задания</a><a href="diagnostic.html">Диагностика</a><a href="admin.html">Кабинет</a></nav>
+    <a class="header-action" href="admin.html">Кабинет <span>→</span></a>
+  </header>
+  <main class="task-browser-shell section-shell">
+    <div class="task-browser-heading">
+      <span class="kicker">БАНК SKATOCHKA</span>
+      <h1>Все задания<br><em>по темам.</em></h1>
+      <p><b id="globalTaskCount">0</b> заданий. Выбери номер, тему или тип ответа — карточка откроет задачу сразу в нужном курсе.</p>
+    </div>
+    <section class="global-filters" aria-label="Фильтры банка заданий">
+      <label><span>Номер</span><select id="globalNumber"></select></label>
+      <label><span>Курс</span><select id="globalCourse"></select></label>
+      <label><span>Тема</span><select id="globalTopic"></select></label>
+      <label><span>Сложность</span><select id="globalDifficulty"><option value="all">Все уровни</option><option value="base">Базовый</option><option value="advanced">Повышенный</option></select></label>
+      <label><span>Тип ответа</span><select id="globalAnswer"><option value="all">Все типы</option><option value="short">Краткий</option><option value="full">Развёрнутый</option><option value="proof">Доказательство</option></select></label>
+      <button id="globalReset" type="button">Сбросить</button>
+    </section>
+    <div class="global-result-head"><b id="globalResultCount">0 заданий</b><span>Показано по 36 карточек</span></div>
+    <section class="global-task-grid" id="globalTaskGrid" aria-live="polite"></section>
+    <button class="global-more" id="globalMore" type="button">Показать ещё</button>
+  </main>
+  <footer>
+    <a class="brand brand-footer" href="index.html"><span class="brand-mark">●</span><span data-platform-name>Skatochka</span></a>
+    <p>Оригинальные демонстрационные задания по математике.</p>
+    <div class="footer-links"><a href="index.html">Курсы</a></div>
+  </footer>
+  <script src="answer-check.js?v=20261009-answers-attempts-1"></script><script src="auth.js?v=20261009-answers-attempts-1"></script>
+
+
+
+  <script src="tasks-browser.js?v=20260908-2"></script>
+</body>
+</html>

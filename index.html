@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <script src="/api/config.js"></script>
+  <script src="/locale.js"></script>
+  <script src="/data/bank.js"></script>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#edf1f7">
+  <meta name="description" content="Личный кабинет подготовки к ОГЭ и ЕГЭ по математике: диагностика, курсы, расписание и домашние задания.">
+  <title>Skatochka</title>
+  <script src="/boot.js"></script>
+<link rel="stylesheet" href="styles.css?v=20261215-ege-lessons-1">
+<link rel="stylesheet" href="student-experience.css?v=20261006-attempt-colors-1">
+<link rel="stylesheet" href="student-profile.css?v=20260925-calendar-pro-1">
+<link rel="stylesheet" href="teacher-workspace.css?v=20261009-answers-attempts-1">
+<link rel="stylesheet" href="season.css?v=20261007-battlepass-audit-1">
+<link rel="stylesheet" href="calendar-workspace.css?v=20261006-timezones-1">
+<link rel="stylesheet" href="progress.css?v=20260929-1">
+<link rel="stylesheet" href="multiplication.css?v=20261005-2">
+<link rel="stylesheet" href="attempt-history.css?v=20261009-answers-attempts-1"></head>
+<body class="student-app-page">
+  <div class="student-app-shell">
+    <aside class="student-sidebar" aria-label="Навигация">
+      <a class="student-logo" href="index.html" aria-label="Skatochka">
+        <img src="/favicon.svg" alt="" width="36" height="36">
+        <b data-platform-name>Skatochka</b>
+      </a>
+      <button class="student-sidebar-toggle" type="button" data-sidebar-toggle aria-label="Скрыть меню">‹</button>
+
+      <nav class="student-menu" aria-label="Разделы">
+        <button class="is-active" type="button" data-student-tab="home"><span>⌂</span>Главная</button>
+        <button type="button" data-student-tab="homework"><span>☑</span>Домашка</button>
+        <button type="button" data-student-tab="season"><span><i data-lucide="trophy" aria-hidden="true"></i></span>Сезон</button>
+        <button type="button" data-student-tab="multiplication" data-multiplication-link hidden><span><i data-lucide="timer" aria-hidden="true"></i></span>Таблица</button>
+        <button type="button" data-student-tab="tasks"><span>□</span>Курсы</button>
+        <button type="button" data-student-tab="schedule"><span>◷</span>Расписание</button>
+        <button type="button" data-student-tab="progress" data-pupil-only hidden><span><i data-lucide="chart-no-axes-combined" aria-hidden="true"></i></span>Прогресс</button>
+        <button type="button" data-student-tab="profile" data-pupil-only hidden><span><i data-lucide="user-round" aria-hidden="true"></i></span>Профиль</button>
+        <button type="button" data-student-tab="parents" data-teacher-link><span>○</span>Родители</button>
+        <button type="button" data-student-tab="teacher" data-teacher-link><span>▣</span>Ученики</button>
+        <button type="button" data-student-tab="statistics" data-teacher-link><span></span>Статистика</button>
+      </nav>
+
+      <div class="student-sidebar-card">
+        <span>ОГЭ · ЕГЭ</span>
+        <b id="sidebarCourseCount"></b>
+      </div>
+    </aside>
+
+    <main class="student-workspace">
+      <header class="student-topbar">
+        <div>
+          <span id="studentToday">Сегодня</span>
+          <h1 id="studentGreeting">Добрый день</h1>
+          <p id="studentSubline"></p>
+        </div>
+        <div class="student-top-actions">
+          <label data-language-picker></label>
+          <button class="student-round-action" type="button" data-open-reminders aria-label="Напоминания об уроках" title="Напоминания об уроках" hidden><i data-lucide="bell" aria-hidden="true"></i><span data-reminder-count hidden></span></button>
+          <label class="student-search">
+            <span>⌕</span>
+            <input id="studentSearch" type="search" placeholder="Найти курс или тему">
+          </label>
+          <a class="student-round-action" href="login.html" aria-label="Аккаунт" title="Аккаунт">●</a>
+        </div>
+      </header>
+
+      <section class="student-tab-panel is-active" data-student-panel="home" aria-label="Главная">
+        <div id="lessonReminderHome" hidden></div>
+        <div id="teacherQuickActions" hidden></div>
+        <div id="studentProgressHome" hidden></div>
+        <div id="seasonHome" class="season-home"></div>
+        <div class="student-home-grid">
+          <article class="student-priority-card">
+            <div class="student-card-head">
+              <span id="homePriorityLabel">Ближайшее домашнее задание</span>
+              <button id="homePriorityAction" type="button" data-home-priority-action>Все ДЗ</button>
+            </div>
+            <div class="student-home-priority" id="studentHomePriority"></div>
+          </article>
+
+          <article class="student-results-card">
+            <div class="student-card-head">
+              <span id="homeResultsLabel">Мои результаты</span>
+              <b id="homeResultsSummary">Пока нет оценок</b>
+            </div>
+            <div class="student-home-results" id="studentHomeResults"></div>
+          </article>
+
+          <article class="student-courses-card">
+            <div class="student-card-head">
+              <span>Мои курсы</span>
+              <button type="button" data-student-tab="tasks">Все курсы</button>
+            </div>
+            <div class="student-course-list" id="studentCourseList" aria-live="polite"></div>
+          </article>
+
+          <article class="student-focus-card">
+            <div class="student-card-head">
+              <span>Сегодня</span>
+              <button type="button" data-student-tab="schedule">Неделя</button>
+            </div>
+            <div class="student-today-list" id="studentTodayList"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="student-tab-panel" data-student-panel="schedule" aria-label="Расписание">
+        <div class="student-calendar-layout">
+          <article class="student-calendar-card">
+            <div class="student-card-head">
+              <span>Расписание</span>
+              <b>Неделя</b>
+            </div>
+            <div class="student-week-strip" id="studentWeekStrip"></div>
+            <div class="student-lesson-list" id="studentLessonList"></div>
+          </article>
+          <aside class="student-note-card">
+            <span>Добавить занятие</span>
+            <h2>Выбери дату и назначь урок ученику.</h2>
+            <p>Здесь появится форма добавления занятия со ссылкой на звонок.</p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="student-tab-panel" data-student-panel="homework" aria-label="Домашние задания">
+        <div class="student-homework-layout">
+          <article class="student-homework-card">
+            <div class="student-card-head">
+              <span>Домашние задания</span>
+              <b id="homeworkSummary">0 активно</b>
+            </div>
+            <div class="teacher-homework-workflow" id="teacherHomeworkWorkflow" hidden></div>
+            <div class="student-homework-list" id="studentHomeworkList"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="student-tab-panel" data-student-panel="tasks" aria-label="Все задания">
+        <div class="student-homework-layout">
+          <article class="student-homework-card">
+            <div class="student-card-head">
+              <span>Курсы</span>
+              <b id="tasksSummary">Банк внутри</b>
+            </div>
+            <div class="student-task-board" id="studentTaskBoard"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="student-tab-panel" data-student-panel="course" aria-label="Курс">
+        <div class="student-course-view">
+          <header class="student-course-view-head">
+            <button class="student-secondary" type="button" data-course-back>← Назад</button>
+            <div>
+              <span id="courseViewKind">Курс</span>
+              <h2 id="studentCourseViewTitle">Курс ОГЭ</h2>
+              <p id="studentCourseViewMeta"></p>
+            </div>
+          </header>
+          <div class="student-course-task-layout" id="studentCourseTasks"></div>
+        </div>
+      </section>
+
+      <section class="student-tab-panel" data-student-panel="diagnostic" aria-label="Диагностика">
+        <div class="student-homework-layout">
+          <article class="student-homework-card">
+            <div class="student-card-head">
+              <span>Диагностика</span>
+              <b>5 заданий · 12 минут</b>
+            </div>
+            <div class="student-diagnostic-inline">
+              <h2>Быстрая диагностика</h2>
+              <p>Вычисления, уравнение, формула и две задачи по геометрии.</p>
+              <a class="student-primary" href="diagnostic.html">Начать диагностику</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="student-tab-panel" data-student-panel="statistics" aria-label="Статистика">
+        <div id="teacherStatistics"></div>
+      </section>
+      <section class="student-tab-panel" data-student-panel="profile" aria-label="Профиль ученика">
+        <div id="studentProfile"></div>
+      </section>
+      <section class="student-tab-panel" data-student-panel="progress" aria-label="Прогресс ученика">
+        <div id="studentProgressPanel"></div>
+      </section>
+      <section class="student-tab-panel" data-student-panel="season" aria-label="Сезон и награды">
+        <div id="seasonPanel"></div>
+      </section>
+      <section class="student-tab-panel" data-student-panel="multiplication" aria-label="Таблица умножения">
+        <div id="multiplicationGame"></div>
+      </section>
+
+      <section class="student-tab-panel" data-student-panel="parents" aria-label="Родители">
+        <div class="student-homework-layout">
+          <article class="student-homework-card">
+            <div class="student-card-head">
+              <span>Родители</span>
+              <b id="parentSummary">Внутри кабинета</b>
+            </div>
+            <div class="student-info-list" id="studentParentPanel"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="student-tab-panel" data-student-panel="teacher" aria-label="Преподаватель">
+        <div class="student-homework-layout">
+          <article class="student-homework-card">
+            <div class="student-card-head">
+              <span>Ученики и группы</span>
+              <b id="teacherSummary">Управление</b>
+            </div>
+            <div class="student-info-list" id="studentTeacherPanel"></div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+<script src="answer-check.js?v=20261009-answers-attempts-1"></script><script src="auth.js?v=20261009-answers-attempts-1"></script><script src="attempt-history.js?v=20261009-answers-attempts-1"></script>
+
+
+
+
+    <script src="bank-image-cropper.js?v=20260914-3"></script>
+
+
+
+
+
+
+
+
+
+
+<script src="homework-files.js?v=20260911-1"></script>
+<script src="homework-submission.js?v=20260914-3"></script>
+<script src="assets/vendor/lucide.min.js"></script>
+<script src="season.js?v=20261006-exp-controls-1"></script>
+<script src="season-ui.js?v=20261007-battlepass-audit-1"></script>
+<script src="progress.js?v=20261006-exam-default-1"></script>
+<script src="progress-ui.js?v=20260929-1"></script>
+<script src="multiplication.js?v=20261007-full-leaderboard-1"></script>
+  <script src="teacher-statistics.js?v=20261009-answers-attempts-1"></script>
+  <script src="teacher-workspace.js?v=20261009-answers-attempts-1"></script>
+<script src="schedule.js?v=20261006-timezones-1"></script>
+<script src="student-profile.js?v=20261006-timezones-1"></script>
+  <script src="student-home.js?v=20261215-ege-lessons-1"></script>
+</body>
+</html>

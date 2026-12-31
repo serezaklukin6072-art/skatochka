@@ -1,0 +1,369 @@
+/* The cabinet uses document scrolling, not a separate scroll area in every section. */
+body.student-app-page {
+  background: #f5f7f9;
+  color: #202830;
+  overflow: auto;
+  font-family: Arial, sans-serif;
+}
+body.student-app-page *,
+body.diagnostic-page * { letter-spacing: 0 !important; }
+body.student-app-page :is(button, input, textarea, select, a, h1, h2, h3, b, strong, small, span) {
+  font-family: inherit;
+  text-transform: none;
+}
+body.student-app-page h1,
+body.student-app-page .student-topbar h1 {
+  font-size: 28px !important;
+  line-height: 1.25 !important;
+  font-weight: 700;
+}
+body.student-app-page h2 { font-size: 22px !important; line-height: 1.35 !important; }
+body.student-app-page h3 { font-size: 18px !important; line-height: 1.4 !important; }
+body.student-app-page p { line-height: 1.6; }
+body.student-app-page button { cursor: pointer; }
+body.student-app-page button:disabled { opacity: .5; cursor: default; }
+body.student-app-page :is(button, a, input, textarea, select):focus-visible {
+  outline: 3px solid #7ca9ed;
+  outline-offset: 3px;
+}
+body.student-app-page [hidden] { display: none !important; }
+.student-home-grid > .season-home { grid-column: 1 / -1; margin: 0; }
+dialog.schedule-modal-backdrop { inset: 0; margin: 0; padding: 16px; width: 100%; height: 100dvh; max-width: none; max-height: none; border: 0; box-sizing: border-box; }
+dialog.schedule-modal-backdrop::backdrop { background: #17232d80; }
+.schedule-modal-backdrop .schedule-modal { max-height: calc(100dvh - 32px); overflow-y: auto; }
+.schedule-modal-backdrop :is(input, select, textarea) { min-width: 0; max-width: 100%; box-sizing: border-box; }
+.student-calendar-event button.student-calendar-event-title { position: static; width: auto; height: auto; display: block; padding: 0; border: 0; background: transparent; color: inherit; text-align: left; font: inherit; font-weight: 700; overflow: hidden; text-overflow: ellipsis; max-width: calc(100% - 20px); }
+.lesson-note { white-space: pre-wrap; overflow-wrap: anywhere; }
+.schedule-type-switch label { position: relative; }
+.schedule-type-switch input { width: 1px !important; height: 1px; padding: 0; border: 0; left: 0; top: 0; clip-path: inset(50%); }
+.homework-solution-dialog { width: min(680px, calc(100% - 24px)); max-height: calc(100dvh - 32px); padding: 24px; border: 1px solid #dce2e7; border-radius: 8px; color: #202830; overflow: auto; }
+.homework-solution-dialog::backdrop { background: #17232d80; }
+.homework-solution-dialog header { display: flex; justify-content: space-between; align-items: start; gap: 16px; }
+.homework-solution-dialog header button { border: 0; background: transparent; width: 40px; height: 40px; flex: 0 0 40px; }
+.homework-solution-dialog label { display: grid; gap: 10px; margin-top: 20px; font-weight: 600; }
+.homework-solution-dialog :is(input, textarea) { width: 100%; min-width: 0; padding: 12px; border: 1px solid #cbd6df; border-radius: 6px; font: inherit; }
+.homework-solution-dialog footer { display: flex; justify-content: flex-end; gap: 12px; margin-top: 20px; padding: 0; background: transparent; }
+.homework-solution-dialog :is(li, p, h2, small) { overflow-wrap: anywhere; }
+.homework-solution-dialog svg, .homework-solution-files svg { width: 20px; height: 20px; flex-shrink: 0; }
+.homework-solution-viewer { width: min(960px, calc(100% - 24px)); }
+.homework-solution-viewer iframe { width: 100%; height: 65dvh; border: 0; }
+.homework-solution-viewer img { display: block; max-width: 100%; max-height: 65dvh; margin: auto; object-fit: contain; }
+.homework-solution-files { display: grid; gap: 10px; margin-top: 16px; }
+.homework-solution-files button { display: flex; align-items: center; text-align: left; gap: 10px; width: 100%; min-width: 0; }
+.homework-solution-files button span { min-width: 0; overflow-wrap: anywhere; }
+.homework-solution-files small { margin-left: auto; white-space: nowrap; }
+body.student-app-page .student-app-shell {
+  height: auto;
+  min-height: 100dvh;
+  grid-template-columns: 210px minmax(0, 1fr);
+  overflow: visible;
+}
+.student-app-page .student-sidebar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  align-items: stretch;
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  background: #fff;
+  border-right: 1px solid #dce2e7;
+  box-shadow: none;
+  border-radius: 0;
+  min-width: 0;
+  z-index: 30;
+}
+.student-app-page .student-sidebar::after { display: none; }
+.student-app-page .student-logo b { color: #202830; font-size: 24px; }
+.student-app-page .student-menu { display: grid; align-content: start; min-width: 0; overflow-y: auto; overflow-x: hidden; }
+.student-app-page .student-menu button {
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 500;
+  min-height: 46px;
+  color: #58616b;
+}
+.student-app-page .student-menu button span {
+  color: inherit;
+  background: transparent;
+  border-radius: 4px;
+}
+.student-app-page .student-menu button:is(:hover, .is-active) {
+  background: #edf3fc;
+  color: #205bc4;
+  transform: none;
+  box-shadow: none;
+}
+.student-app-page .student-menu button.is-active { font-weight: 700; }
+.student-app-page .student-menu button.is-active span { color: #205bc4; background: transparent; }
+.student-app-page .student-sidebar-card { border: 0; background: none; }
+.student-app-page .student-sidebar-card :is(span, b) { color: #66717c; font-weight: 400; }
+.student-app-page .student-workspace {
+  display: block;
+  padding: 28px 32px 48px;
+  height: auto;
+  min-width: 0;
+  overflow: visible;
+}
+.student-app-page .student-topbar { margin-bottom: 28px; align-items: center; }
+.student-app-page .student-topbar p { margin-top: 8px; font-size: 14px; }
+.student-app-page .student-top-actions { flex-shrink: 0; }
+.student-app-page .student-search {
+  width: 250px;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: none;
+}
+.student-app-page .student-search input {
+  min-width: 0;
+  width: 100%;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none;
+  font-size: 14px;
+}
+.student-app-page .student-round-action { background: #e8edf1; color: #34414c; box-shadow: none; }
+.student-app-page .student-tab-panel { overflow: visible; height: auto; }
+.student-app-page .student-home-grid {
+  height: auto;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  align-items: start;
+  gap: 28px;
+}
+.student-app-page .student-home-grid > article {
+  grid-column: auto;
+  border: 0;
+  border-top: 1px solid #dce2e7;
+  padding: 20px 0 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  overflow: visible;
+  height: auto;
+  min-height: 0;
+}
+.student-app-page :is(.student-home-priority, .student-home-results, .student-course-list, .student-today-list, .student-info-list) {
+  overflow: visible;
+  max-height: none;
+  height: auto;
+}
+.student-app-page .student-card-head { padding: 0 0 16px; }
+.student-app-page .student-card-head > span { color: #4c5963; font-size: 15px; font-weight: 600; }
+.student-app-page .student-card-head > b { padding: 0; border: 0; background: none; font-size: 13px; }
+.student-app-page .student-card-head button {
+  border: 0;
+  border-radius: 4px;
+  padding: 6px 0 6px 10px;
+  background: none;
+  color: #205bc4;
+  font-size: 14px;
+  font-weight: 500;
+}
+.student-app-page .student-course-row {
+  min-height: 76px;
+  padding: 14px 0;
+  border: 0;
+  border-bottom: 1px solid #e1e6eb;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  transform: none;
+}
+.student-app-page .student-course-copy b { font-size: 16px; font-weight: 600; }
+.student-app-page .student-course-copy small { font-size: 13px; font-weight: 400; color: #596672; }
+.student-app-page .student-course-copy i { height: 3px; margin-top: 6px; }
+.student-app-page .student-course-icon { border-radius: 6px; }
+.student-app-page .student-empty-state,
+.student-app-page .home-dashboard-empty {
+  min-height: 0;
+  padding: 20px 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+.student-app-page .home-dashboard-empty.is-large { min-height: 170px; align-content: center; }
+.student-app-page .home-dashboard-empty b { font-size: 18px; }
+.student-app-page .home-dashboard-empty span { font-size: 14px; color: #62707a; }
+.student-app-page :is(.student-primary, .student-secondary) {
+  min-height: 42px;
+  border-radius: 6px;
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: none;
+}
+.student-app-page .student-primary { background: #2462d2; border: 1px solid #2462d2; color: #fff; }
+.student-app-page .student-primary:hover:not(:disabled) { background: #194eae; }
+.student-app-page .student-secondary { background: #fff; border: 1px solid #cbd5df; color: #34414c; }
+.student-app-page .home-result-row { padding: 16px 0; border-bottom: 1px solid #e1e6eb; }
+.student-app-page .home-result-row b { font-size: 15px; }
+.student-app-page .home-result-row small { font-size: 13px; }
+.student-app-page .home-result-row button { border-radius: 6px; font-size: 15px; color: #205bc4; }
+.student-app-page .student-homework-layout { grid-template-columns: minmax(0, 1fr); height: auto; }
+.student-app-page .student-homework-card {
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+}
+.student-app-page :is(.student-homework-list, .student-task-board, .student-task-course-list) { overflow: visible; height: auto; }
+.student-app-page .student-homework-assignment { border-radius: 8px; box-shadow: none; padding: 22px; }
+.student-app-page .student-homework-assignment h3 { margin: 10px 0; }
+.student-app-page .student-homework-assignment p { font-size: 15px; }
+.student-app-page .student-homework-progress-copy { font-size: 13px; }
+.student-app-page .student-homework-grade { border-radius: 6px; }
+.student-app-page .teacher-homework-workflow { border: 0; border-radius: 0; background: none; padding: 0 0 20px; }
+.student-app-page .teacher-homework-workflow-copy small { display: none; }
+.student-app-page .student-task-course { border-radius: 8px; padding: 22px; background: #fff; }
+.student-app-page .student-task-course b { font-size: 18px; }
+.student-app-page .student-task-course small { font-size: 14px; margin-top: 6px; }
+.student-app-page .student-task-course a { color: #205bc4; border-radius: 6px; font-size: 14px; }
+.course-diagnostic-link { justify-self: start; margin-top: 16px; }
+.homework-filter-tabs { display: flex; gap: 24px; margin-bottom: 8px; border-bottom: 1px solid #dce2e7; }
+.homework-filter-tabs button { padding: 12px 0; border: 0; border-bottom: 3px solid transparent; color: #62707a; background: none; font-size: 14px; }
+.homework-filter-tabs button.is-active { color: #205bc4; border-bottom-color: #2462d2; font-weight: 700; }
+.student-app-page .student-course-view { width: 100%; min-width: 0; height: auto; overflow: visible; }
+.student-app-page .student-course-view-head { width: 100%; min-width: 0; margin-bottom: 20px; }
+.student-app-page .student-course-view-head :is(h2, p) { overflow-wrap: anywhere; }
+.student-app-page .student-course-task-layout { overflow: visible; grid-template-columns: 290px minmax(0, 1fr); align-items: start; }
+.student-app-page :is(.student-course-groups, .student-course-task-feed) {
+  height: auto;
+  max-height: none;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.student-app-page .student-course-groups { padding: 0 14px 0 0; border-right: 1px solid #dce2e7; }
+@media (min-width: 761px) {
+  .student-app-page .student-course-groups {
+    position: sticky;
+    top: 20px;
+    max-height: calc(100dvh - 40px);
+    overflow-y: auto;
+    scrollbar-gutter: stable;
+    grid-auto-rows: max-content;
+  }
+  .student-app-page .student-algebra-topics { grid-template-columns: minmax(0, 1fr); }
+}
+.student-app-page .student-course-task-feed { padding: 0; }
+.student-app-page .student-course-task-card { border-radius: 8px; padding: 20px; background: #fff; scroll-margin-top: 20px; }
+.student-app-page .student-course-task-card.is-linked-task { outline: 2px solid #2462d2; outline-offset: 2px; }
+.student-app-page .student-course-task-card > header { gap: 10px; flex-wrap: wrap; }
+.student-app-page .student-course-task-card > header b { font-size: 13px; font-weight: 500; }
+.student-app-page .student-course-task-text { border: 0; background: none; padding: 8px 0; }
+.student-app-page .student-course-task-text p { font-size: 17px; line-height: 1.7; }
+.student-app-page .student-course-task-card > small { color: #76828c; font-size: 11px; }
+.student-app-page .student-course-answer-row { border-radius: 6px; }
+.student-app-page .student-course-answer-row input { font-size: 17px; border-radius: 6px !important; }
+.student-app-page .answer-status { font-size: 14px; line-height: 1.5; }
+.student-app-page .student-task-help { border-radius: 6px; }
+.student-app-page .student-task-help summary { font-size: 14px; }
+.student-app-page .student-practical-topic { max-height: none; height: auto; }
+.student-app-page .student-practical-topic-numbers { overflow: visible; }
+.student-app-page .student-algebra-topic-panel { border-radius: 0; background: transparent; }
+.student-app-page .student-algebra-topic { border-radius: 6px; }
+.student-app-page .student-algebra-topic b { font-size: 14px; line-height: 1.45; }
+.student-app-page .student-algebra-topic small { font-size: 12px; line-height: 1.4; }
+.student-app-page .is-homework-runner { display: block; max-width: 920px; margin: 0 auto; }
+.student-app-page #studentCourseTasks.is-homework-runner { width: 100%; max-width: min(920px, 100%); min-width: 0; }
+.student-app-page :is(.homework-runner-feed, .homework-runner-list, .homework-runner-item) { min-width: 0; }
+.homework-runner-nav { position: sticky; top: 12px; z-index: 8; display: flex; gap: 8px; overflow-x: auto; margin-bottom: 20px; padding: 10px; border: 1px solid #dce2e7; border-radius: 8px; background: #fff; }
+.homework-runner-nav button { flex: 0 0 42px; width: 42px; height: 42px; border: 1px solid #cbd5df; border-radius: 6px; color: #526170; background: #fff; font-size: 15px; cursor: pointer; }
+.homework-runner-nav button:hover { border-color: #7895c5; color: #1d4f9d; }
+.homework-runner-nav button:focus-visible { outline: 2px solid #2462d2; outline-offset: 2px; }
+.homework-runner-nav button.is-answered,
+.homework-runner-nav button.is-correct { color: #147555; background: #eaf6ef; border-color: #a6d5bd; }
+.homework-runner-nav button.is-retry { color: #8a5a00; background: #fff6db; border-color: #e8c66d; }
+.homework-runner-nav button.is-wrong { color: #b42318; background: #fff0f0; border-color: #efaaa5; }
+.homework-runner-nav button.is-manual { color: #2454c6; background: #e8f0ff; border-color: #a9bff2; }
+.homework-runner-nav button.is-active { box-shadow: 0 0 0 2px #2462d2; border-color: #2462d2; }
+.homework-runner-heading, .homework-runner-status { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.homework-runner-heading { margin-bottom: 14px; }
+.homework-runner-heading h3 { margin: 0; }
+.homework-runner-heading span { color: #62707a; font-size: 14px; }
+.homework-runner-note { margin: 0 0 16px; font-size: 15px; }
+.homework-runner-list { display: grid; gap: 28px; }
+.homework-runner-item { display: grid; gap: 10px; scroll-margin-top: 92px; }
+.homework-runner-item-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 0 2px; }
+.homework-runner-item-heading h3 { margin: 0; color: #172033; font-size: 18px; }
+.homework-runner-item-heading span { color: #62707a; font-size: 13px; }
+.homework-runner-status { margin-top: 20px; border-top: 1px solid #dce2e7; padding-top: 20px; flex-wrap: wrap; font-size: 15px; }
+.homework-runner-status p { flex-basis: 100%; }
+.verified-circle-diagram {
+  width: min(360px, 100%);
+  max-width: 100%;
+  height: 331px;
+  aspect-ratio: auto;
+  overflow: hidden;
+  margin: 16px auto;
+  padding: 0;
+  background: white;
+}
+.verified-circle-diagram img {
+  width: 1275px !important;
+  max-width: none !important;
+  height: 331px !important;
+  max-height: none !important;
+  transform: translateX(-805px);
+}
+body.diagnostic-page { background: #f5f7f9; font-family: Arial, sans-serif; }
+.diagnostic-page .page-noise { display: none; }
+.diagnostic-page .diagnostic-shell { max-width: 960px; }
+.diagnostic-page .diagnostic-intro h1 { font-size: 36px; line-height: 1.2; }
+.diagnostic-page .diagnostic-card { border-radius: 8px; }
+.diagnostic-page .diagnostic-task-text { font-size: 19px; line-height: 1.7; padding: 20px 0; color: #202830; }
+.diagnostic-page #diagnosticImage:has(img[hidden]) { display: none; }
+.diagnostic-page .diagnostic-result-head h1 { font-size: 44px; }
+.diagnostic-page .diagnostic-result-head .button { margin-top: 16px; }
+.student-app-page .homework-assign-backdrop :is(section, input, textarea, button) { border-radius: 6px; }
+.student-app-page .homework-assign-backdrop h2 { max-width: 100%; overflow-wrap: anywhere; }
+@media (max-width: 1050px) {
+  body.student-app-page .student-app-shell { grid-template-columns: 170px minmax(0, 1fr); }
+  .student-app-page .student-workspace { padding: 24px; }
+  .student-app-page .student-topbar { flex-wrap: wrap; }
+  .student-app-page .student-top-actions { width: 100%; justify-content: space-between; margin-top: 12px; }
+  .student-app-page .student-search { width: min(400px, 100%); }
+  .student-app-page .student-course-task-layout { grid-template-columns: 240px minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+  .diagnostic-page .diagnostic-intro { display: block; }
+  .diagnostic-page .diagnostic-map { margin-top: 28px; }
+  .diagnostic-page .diagnostic-intro h1 { font-size: 28px; }
+  .diagnostic-page .diagnostic-actions { flex-wrap: wrap; }
+  .diagnostic-page .diagnostic-task-text { font-size: 17px; padding: 12px 0; }
+  body.student-app-page .student-app-shell { display: block; }
+  .student-app-page .student-sidebar { display: block; position: sticky; height: auto; width: 100%; padding: 6px 12px; border-bottom: 1px solid #dce2e7; z-index: 30; }
+  .student-app-page :is(.student-logo, .student-sidebar-card) { display: none; }
+  .student-app-page .student-menu { display: flex; gap: 4px; overflow-x: auto; }
+  .student-app-page .student-menu button { flex: 1 0 auto; min-height: 44px; padding: 0 10px; gap: 4px; font-size: 13px; }
+  .student-app-page .student-menu button span { display: none; }
+  .student-app-page .student-workspace { padding: 20px 16px 40px; }
+  body.student-app-page .student-topbar h1 { font-size: 24px !important; }
+  .student-app-page .student-topbar p { font-size: 13px; }
+  .student-app-page .student-top-actions { display: none; }
+  .student-app-page .student-home-grid { display: flex; flex-direction: column; gap: 24px; }
+  .student-app-page .student-home-grid > article { width: 100%; }
+  .student-app-page .student-course-task-layout { display: block; }
+  .student-app-page .student-course-groups { border: 0; padding: 0; margin-bottom: 24px; }
+  .student-app-page .student-course-view-head { flex-wrap: wrap; }
+  .student-app-page .student-course-task-card { padding: 16px; scroll-margin-top: 180px; }
+  .student-app-page .student-course-answer-row { grid-template-columns: minmax(0, 1fr); }
+  .student-app-page .student-course-answer-row button { width: 100%; }
+  .student-app-page .student-task-course { grid-template-columns: 40px minmax(0, 1fr); padding: 18px; }
+  .student-app-page .student-task-course a { grid-column: 2; justify-self: start; }
+  .student-app-page .student-homework-assignment { padding: 18px; }
+  .student-app-page .home-priority-actions { flex-wrap: wrap; }
+  .homework-filter-tabs { gap: 18px; }
+  .homework-filter-tabs button { font-size: 13px; }
+  .homework-runner-heading, .homework-runner-status { flex-wrap: wrap; }
+  .homework-runner-nav { top: 58px; gap: 8px; margin-inline: -4px; padding: 8px; }
+  .homework-runner-nav button { flex-basis: 38px; width: 38px; height: 38px; }
+  .homework-runner-list { gap: 24px; }
+  .homework-runner-item { scroll-margin-top: 120px; }
+}

@@ -1,0 +1,13 @@
+**
+!server/
+!server/*.cjs
+!data/
+!data/bank.js
+!assets/
+!assets/vendor/
+!assets/vendor/lucide.min.js
+!assets/vendor/LUCIDE-LICENSE
+!*.html
+!*.js
+!*.css
+!favicon.svg

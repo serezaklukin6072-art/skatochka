@@ -1,0 +1,5 @@
+* text=auto eol=lf
+assets/vendor/lucide.min.js -text
+assets/vendor/LUCIDE-LICENSE -text
+*.png binary
+*.gif binary

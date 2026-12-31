@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 310" role="img" aria-labelledby="title">
+  <title id="title">Skatochka learning workspace</title>
+  <rect width="1200" height="310" rx="28" fill="#173154"/>
+  <circle cx="1048" cy="293" r="174" fill="#203e65"/>
+  <g fill="none" stroke="#faf5ee" stroke-width="7" stroke-linejoin="round">
+    <path d="M898 128c29-15 53-12 73 12 20-24 44-27 73-12v94c-29-15-53-12-73 10-20-22-44-25-73-10z"/>
+    <path d="M971 142v89"/>
+  </g>
+  <circle cx="1035" cy="91" r="16" fill="#ffad79"/>
+  <text x="76" y="151" fill="#faf5ee" font-family="system-ui,sans-serif" font-size="82" font-weight="700">Skatochka</text>
+  <text x="80" y="204" fill="#d4e1f3" font-family="system-ui,sans-serif" font-size="30">A self-hosted learning workspace</text>
+</svg>

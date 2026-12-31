@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <script src="/api/config.js"></script>
+  <script src="/locale.js"></script>
+  <script src="/data/bank.js"></script>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#173154">
+  <meta name="description" content="Вход в образовательную платформу Skatochka.">
+  <title>Вход — Точка</title>
+  <link rel="stylesheet" href="styles.css?v=20260714site">
+  <style>.auth-page [hidden]{display:none!important}.auth-grid:has(>#registerForm[hidden]){grid-template-columns:minmax(0,600px)}.auth-current b{overflow-wrap:anywhere}</style>
+</head>
+<body class="auth-page">
+  <header class="site-header">
+    <a class="brand" href="/"><img src="/favicon.svg" alt="" width="32" height="32"><span data-platform-name>Skatochka</span></a>
+    <label data-language-picker></label>
+  </header>
+  <main class="auth-shell section-shell">
+    <div class="auth-heading">
+      <h1 data-i18n="heading">Вход в кабинет</h1>
+      <p data-i18n="summary">Домашние задания, результаты и расписание занятий.</p>
+    </div>
+    <div class="auth-current" id="authCurrent" hidden></div>
+    <div class="auth-grid">
+      <form class="auth-card" id="loginForm">
+        <h2 data-i18n="signIn">Войти</h2>
+        <label><b data-i18n="login">Логин</b><input name="login" autocomplete="username" required></label>
+        <label><b data-i18n="password">Пароль</b><input name="password" type="password" autocomplete="current-password" required></label>
+        <button class="button button-dark" type="submit"><span data-i18n="signIn">Войти</span> <span aria-hidden="true">→</span></button>
+        <p class="form-message" id="loginMessage" aria-live="polite"></p>
+      </form>
+      <form class="auth-card auth-register" id="registerForm" hidden>
+        <span>НОВЫЙ УЧЕНИК</span><h2 id="register">Регистрация</h2>
+        <label><b>Имя и фамилия</b><input name="name" autocomplete="name" required></label>
+        <label><b>Придумай логин</b><input name="login" autocomplete="username" required></label>
+        <label><b>Придумай пароль</b><input name="password" type="password" minlength="4" autocomplete="new-password" required></label>
+        <label><b>Дата начала обучения</b><input name="startDate" type="date" required></label>
+        <button class="button button-primary" type="submit">Создать профиль <span>→</span></button>
+        <p class="form-message" id="registerMessage" aria-live="polite"></p>
+      </form>
+    </div>
+    <div class="local-mode-note">
+      <p data-i18n="accountNote">Аккаунт выдаёт преподаватель.</p>
+      <section data-demo-accounts hidden>
+        <h2 data-i18n="demo">Демонстрационные аккаунты</h2>
+        <p><span data-i18n="teacher">Преподаватель</span> · <code>demo-teacher</code></p>
+        <p><span data-i18n="learner">Ученик</span> · <code>demo-student</code></p>
+        <p><span data-i18n="password">Пароль</span> · <code>demo-local-only</code></p>
+      </section>
+    </div>
+  </main>
+  <script src="answer-check.js?v=20261009-answers-attempts-1"></script><script src="auth.js?v=20261009-answers-attempts-1"></script>
+  <script src="login.js?v=20260911-1"></script>
+</body>
+</html>

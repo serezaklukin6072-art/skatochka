@@ -1,0 +1,80 @@
+[data-pupil-only][hidden], [data-open-reminders][hidden], #lessonReminderHome[hidden] { display: none !important; }
+.profile-heading, .profile-heading > div, .homework-archive > header, .profile-row-actions { display: flex; align-items: center; gap: 12px; }
+.profile-heading, .homework-archive > header { justify-content: space-between; flex-wrap: wrap; }
+.profile-heading { padding: 16px 0 22px; border-bottom: 1px solid #dce2ea; }
+.profile-heading > div { flex-wrap: wrap; min-width: 0; }
+.profile-heading h2, .homework-archive h2 { margin: 0; font-size: 22px; line-height: 1.3; overflow-wrap: anywhere; }
+.profile-heading span, .homework-archive p, .homework-archive > header > span { color: #596776; }
+.profile-reminder-settings { display: flex; align-items: center; flex-wrap: wrap; gap: 16px; padding: 20px 0; border-bottom: 1px solid #dce2ea; }
+.profile-reminder-settings label { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+.profile-reminder-settings input { width: 18px; height: 18px; flex: none; accent-color: #285bc1; }
+.profile-reminder-settings select, .archive-filters input, .archive-filters select { min-height: 40px; border: 1px solid #cbd4de; border-radius: 6px; background: #fff; padding: 8px 10px; color: #263647; font: inherit; min-width: 0; }
+.profile-lesson-history { padding:24px 0; border-bottom:1px solid #dce2ea; }
+.profile-lesson-history > header { display:flex; justify-content:space-between; align-items:center; gap:12px; }
+.profile-lesson-history h2 { margin:0; font-size:20px; }
+.profile-lesson-history > div { display:grid; margin-top:12px; }
+.profile-lesson-history article { display:grid; grid-template-columns:150px minmax(0,1fr) 150px; gap:12px; align-items:center; padding:12px 0; border-bottom:1px solid #e7ebef; }
+.profile-lesson-history time,.profile-lesson-history article span,.profile-lesson-history header span { color:#64717e; font-size:13px; }
+.profile-save-status { color: #246b4c; font-size: 13px; }
+.homework-archive { padding: 26px 0; }
+.homework-archive header p { margin: 6px 0 0; font-size: 14px; }
+.archive-filters { display: grid; grid-template-columns: minmax(150px, 1.4fr) minmax(150px, 1fr) minmax(145px, .8fr) minmax(145px, .8fr); gap: 12px; margin: 22px 0 12px; }
+.archive-filters label { display: grid; gap: 6px; color: #586574; font-size: 13px; min-width: 0; }
+.archive-filters input, .archive-filters select { width: 100%; font-size: 14px; }
+.homework-archive-row { display: grid; grid-template-columns: minmax(0, 1fr) 175px auto; align-items: center; gap: 16px; padding: 18px 0; border-bottom: 1px solid #dce2ea; }
+.homework-archive-row > div { display: grid; gap: 7px; min-width: 0; overflow-wrap: anywhere; }
+.homework-archive-row span { color: #586574; font-size: 13px; }
+.archive-grade { font-size: 14px; color: #6b5a32; }
+.archive-grade.is-checked { color: #216745; }
+.profile-empty { padding: 30px 0; color: #586574; }
+.profile-dialog { width: min(760px, calc(100vw - 24px)); max-width: calc(100vw - 24px); max-height: calc(100dvh - 24px); box-sizing: border-box; border: 1px solid #dce2ea; border-radius: 8px; padding: 24px; color: #223043; overflow-y: auto; }
+.profile-dialog::backdrop { background: #15253777; }
+.profile-dialog > header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.profile-dialog h2 { font-size: 20px; margin: 0; overflow-wrap: anywhere; }
+.profile-dialog h3 { font-size: 16px; }
+.profile-dialog p { font-size: 14px; line-height: 1.6; overflow-wrap: anywhere; }
+.profile-icon-button { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; flex: none; border: 1px solid #d3dce7; border-radius: 6px; background: #fff; color: #425266; cursor: pointer; }
+.profile-icon-button svg, .student-top-actions svg { width: 19px; height: 19px; }
+.profile-icon-button:focus-visible, .profile-dialog summary:focus-visible { outline: 2px solid #2865bc; outline-offset: 3px; }
+.archive-result { padding: 16px 0; border-block: 1px solid #dce2ea; margin: 16px 0; }
+.archive-result p, .archive-note { white-space: pre-wrap; }
+.archive-task-list > article { padding: 18px 0; border-bottom: 1px solid #dce2ea; }
+.archive-task-list summary { cursor: pointer; color: #285bc1; padding: 14px 0; font-size: 14px; }
+.archive-task-list img { max-width: 100%; height: auto; }
+.archive-task-status { font-size: 13px; color: #586574; }
+.archive-solution-photo { display: block; width: min(100%, 400px); max-height: 500px; object-fit: contain; margin: 12px 0; }
+.profile-dialog .student-course-task-images { max-width: 100%; }
+.profile-dialog .student-course-task-text { overflow-wrap: anywhere; }
+.lesson-reminder-home { display: flex; align-items: center; gap: 16px; padding: 16px 0; margin-bottom: 20px; border-block: 1px solid #c6dcca; }
+.lesson-reminder-home > svg { flex: none; width: 24px; height: 24px; color: #247453; }
+.lesson-reminder-copy { display: grid; flex: 1; gap: 6px; min-width: 0; overflow-wrap: anywhere; }
+.lesson-reminder-copy b { font-size: 15px; }
+.lesson-reminder-copy span { font-size: 13px; color: #586574; }
+.profile-row-actions { flex-wrap: wrap; }
+.lesson-reminder-row { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding: 18px 0; border-bottom: 1px solid #dce2ea; }
+.lesson-reminders-dialog footer { margin-top: 20px; }
+[data-open-reminders] { position: relative; cursor: pointer; }
+.student-app-page .student-top-actions .student-round-action { display: inline-flex; align-items: center; justify-content: center; flex: none; }
+[data-reminder-count]:not([hidden]) { position: absolute; top: -5px; right: -4px; min-width: 19px; height: 19px; padding: 0 4px; border-radius: 50%; background: #be333a; color: #fff; font-size: 11px; line-height: 19px; text-align: center; }
+#lessonReminderNotice { position: fixed; right: 18px; bottom: 18px; width: min(470px, calc(100vw - 36px)); box-sizing: border-box; padding: 18px 54px 18px 18px; background: #fff; color: #263647; border: 1px solid #abd0ba; border-left: 4px solid #247453; border-radius: 8px; box-shadow: 0 6px 24px #15253724; z-index: 400; }
+#lessonReminderNotice .profile-row-actions { margin-top: 12px; }
+#lessonReminderNotice > .profile-icon-button { position: absolute; right: 9px; top: 9px; }
+@media (max-width: 1000px) { .archive-filters { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 760px) {
+  .student-app-page .student-top-actions { display: flex; width: auto; justify-content: flex-end; margin: 0; gap: 10px; }
+  .student-app-page .student-top-actions .student-search { display: none; }
+  .student-app-page .student-topbar { gap: 14px; }
+  .student-app-page .student-menu button[data-student-tab="profile"].is-active { scroll-margin-inline: 12px; }
+}
+@media (max-width: 600px) {
+  .profile-heading h2, .homework-archive h2 { font-size: 19px; }
+  .homework-archive-row { grid-template-columns: 1fr auto; gap: 12px; }
+  .homework-archive-row > div { grid-column: 1 / -1; }
+  .archive-grade { font-size: 13px; }
+  .lesson-reminder-home { flex-wrap: wrap; }
+  .lesson-reminder-home .profile-row-actions { width: 100%; }
+  .profile-dialog { padding: 16px; }
+  .lesson-reminder-row { display: grid; }
+}
+@media (max-width: 360px) { .archive-filters { grid-template-columns: 1fr; } .homework-archive-row { grid-template-columns: 1fr; } }
+@media (max-width: 600px) { .profile-lesson-history article { grid-template-columns:1fr; gap:5px; } }

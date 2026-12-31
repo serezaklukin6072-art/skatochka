@@ -1,0 +1,22 @@
+{
+  "name": "skatochka",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A self-hosted interactive learning platform for teachers, tutors, and students",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node server/server.cjs",
+    "lint": "eslint .",
+    "format": "prettier --write package.json eslint.config.cjs playwright.config.cjs test .github",
+    "test": "node --test test/*.test.cjs",
+    "test:e2e": "playwright test",
+    "check": "npm run lint && npm test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "eslint": "10.17.0",
+    "prettier": "3.10.3"
+  }
+}

@@ -1,0 +1,13 @@
+name: Feature request
+description: Describe a teaching or learning workflow
+body:
+  - type: textarea
+    id: workflow
+    attributes:
+      label: What should an educator or learner be able to do?
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: How would we verify it?
