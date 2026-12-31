@@ -6,4 +6,4 @@ Start with an issue that describes the learner or teacher workflow and expected 
 
 We welcome contributions to translations, accessibility, testing and documentation. For translations start with `locale.js`, then move strings from the relevant feature into the message dictionary. Verify both languages in a fresh browser session.
 
-Project-wide licensing is pending owner approval. Discuss external contributions after the repository is published with the agreed license.
+Skatochka is distributed under the [Apache License 2.0](LICENSE). Contributions are subject to its contribution terms.

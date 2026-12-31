@@ -11,3 +11,5 @@
 !*.js
 !*.css
 !favicon.svg
+!LICENSE
+!THIRD_PARTY_NOTICES.md

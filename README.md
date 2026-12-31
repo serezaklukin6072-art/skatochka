@@ -6,7 +6,7 @@
 
 Skatochka is a self-hosted learning workspace for teachers, tutors and students. Teachers can organize learners into groups, assign practice, schedule lessons and review results. Students can complete assignments, view lesson times and practice multiplication.
 
-This repository is a **release candidate pending license approval**. The demo uses fictional accounts and original exercises.
+This repository contains the first pre-release of Skatochka. The demo uses fictional accounts and original exercises.
 
 ## Quick start
 
@@ -52,4 +52,4 @@ Demo answer keys are visible in the static practice bank. Use it for scored prac
 - [Changelog](CHANGELOG.md) and [roadmap](ROADMAP.md)
 - [Third-party notices](THIRD_PARTY_NOTICES.md)
 
-Project license approval is pending. Lucide is available under the terms in its bundled notice.
+Skatochka is available under the [Apache License 2.0](LICENSE). Lucide carries its own [third-party terms](THIRD_PARTY_NOTICES.md).
