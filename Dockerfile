@@ -1,4 +1,4 @@
-FROM node:24-bookworm-slim
+FROM node:26-bookworm-slim
 WORKDIR /app
 RUN mkdir /app/runtime && chown node:node /app/runtime
 COPY --chown=node:node server/ ./server/
